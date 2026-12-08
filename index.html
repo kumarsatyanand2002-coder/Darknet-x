@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b08">
+<title>DARKNET X | Search Engine</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b08;
+    color: #00ff88;
+    font-family: monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0,255,136,0.035) 1px,
+        transparent 1px
+    ),
+    linear-gradient(
+        90deg,
+        rgba(0,255,136,0.035) 1px,
+        transparent 1px
+    );
+    background-size: 35px 35px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    width: 92%;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* Header */
+header {
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #174b31;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #00ff88;
+}
+
+.logo span {
+    color: white;
+}
+
+.status {
+    font-size: 10px;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    padding: 6px 9px;
+}
+
+/* Main */
+main {
+    padding-top: 100px;
+    text-align: center;
+}
+
+.tag {
+    color: #6b9d80;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(35px, 9vw, 65px);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px #00ff88;
+}
+
+h1 span {
+    color: white;
+}
+
+.subtitle {
+    color: #6d9b80;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* Search */
+.search-box {
+    margin: 40px auto 15px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #00ff88;
+    background: #09150e;
+    padding: 7px;
+    box-shadow: 0 0 20px rgba(0,255,136,.12);
+}
+
+.search-box:focus-within {
+    box-shadow: 0 0 25px rgba(0,255,136,.3);
+}
+
+.search-icon {
+    padding: 0 10px;
+    font-size: 19px;
+}
+
+input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00ff88;
+    padding: 13px 5px;
+    font-family: monospace;
+    font-size: 14px;
+    min-width: 0;
+}
+
+input::placeholder {
+    color: #52745e;
+}
+
+button {
+    border: none;
+    background: #00ff88;
+    color: #031009;
+    padding: 13px 17px;
+    font-weight: bold;
+    font-family: monospace;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+/* Engine selector */
+.engine {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.engine label {
+    font-size: 11px;
+    color: #759a80;
+}
+
+select {
+    background: #09150e;
+    color: #00ff88;
+    border: 1px solid #176b43;
+    padding: 7px 12px;
+    font-family: monospace;
+    outline: none;
+}
+
+/* Quick searches */
+.quick {
+    margin-top: 35px;
+}
+
+.quick p {
+    color: #638c70;
+    font-size: 11px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.chips {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    color: #00ff88;
+    background: transparent;
+    border: 1px solid #176b43;
+    padding: 9px 13px;
+    font-size: 11px;
+}
+
+.chip:hover {
+    background: #00ff88;
+    color: #000;
+}
+
+/* Terminal */
+.terminal {
+    text-align: left;
+    margin-top: 65px;
+    padding: 20px;
+    border: 1px solid #174b31;
+    background: rgba(0,15,8,.7);
+    min-height: 115px;
+}
+
+.terminal-title {
+    font-size: 11px;
+    color: white;
+    border-bottom: 1px solid #174b31;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.terminal p {
+    color: #00ff88;
+    font-size: 11px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.cursor {
+    display: inline-block;
+    width: 7px;
+    height: 13px;
+    background: #00ff88;
+    animation: blink .8s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Footer */
+footer {
+    margin-top: 45px;
+    border-top: 1px solid #174b31;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #53745d;
+    font-size: 10px;
+}
+
+@media(max-width:480px) {
+    main {
+        padding-top: 75px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+    }
+
+    .search-box button {
+        width: 100%;
+        margin-top: 7px;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">DARKNET <span>X</span></div>
+    <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+    <div class="tag">
+        [ ADVANCED WEB SEARCH INTERFACE ]
+    </div>
+
+    <h1>DARKNET <span>X</span></h1>
+
+    <p class="subtitle">
+        ACCESS THE DIGITAL WORLD // SEARCH WITHOUT LIMITS
+    </p>
+
+    <form class="search-box" id="searchForm">
+        <div class="search-icon">⌕</div>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Enter your search command..."
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit">EXECUTE ↗</button>
+    </form>
+
+    <div class="engine">
+        <label for="engineSelect">SEARCH ENGINE :</label>
+
+        <select id="engineSelect">
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+            <option value="duck">DuckDuckGo</option>
+        </select>
+    </div>
+
+    <div class="quick">
+        <p>QUICK ACCESS PROTOCOLS</p>
+
+        <div class="chips">
+            <button class="chip" onclick="quickSearch('Artificial Intelligence')">
+                AI
+            </button>
+
+            <button class="chip" onclick="quickSearch('Latest Technology')">
+                TECHNOLOGY
+            </button>
+
+            <button class="chip" onclick="quickSearch('Cyber Security')">
+                CYBER SECURITY
+            </button>
+
+            <button class="chip" onclick="quickSearch('Space Exploration')">
+                SPACE
+            </button>
+        </div>
+    </div>
+
+</main>
+
+<div class="terminal">
+
+    <div class="terminal-title">
+        > SYSTEM TERMINAL / LIVE LOG
+    </div>
+
+    <p id="line1">[+] Initializing DARKNET X...</p>
+    <p id="line2">[+] Web interface loaded successfully.</p>
+    <p id="line3">[+] Search protocols ready.</p>
+    <p id="line4">[+] Awaiting user command... <span class="cursor"></span></p>
+
+</div>
+
+<footer>
+    <div>DARKNET X © 2026</div>
+    <div>SECURE SEARCH INTERFACE</div>
+    <div id="clock">00:00:00</div>
+</footer>
+
+</div>
+
+<script>
+
+// Clock
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-IN");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+// Terminal log
+function terminalLog(query, engine) {
+
+    document.getElementById("line1").textContent =
+        "[+] Command received: " + query;
+
+    document.getElementById("line2").textContent =
+        "[+] Search engine: " + engine.toUpperCase();
+
+    document.getElementById("line3").textContent =
+        "[+] Establishing web connection...";
+
+    document.getElementById("line4").textContent =
+        "[+] Redirecting to search results...";
+}
+
+
+// Main Search
+document.getElementById("searchForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const query = document
+        .getElementById("searchInput")
+        .value.trim();
+
+    const engine = document
+        .getElementById("engineSelect")
+        .value;
+
+    if (!query) return;
+
+    executeSearch(query, engine);
+
+});
+
+
+// Search Function
+function executeSearch(query, engine) {
+
+    terminalLog(query, engine);
+
+    const searchURLs = {
+
+        google: "https://www.google.com/search?q=",
+
+        bing: "https://www.bing.com/search?q=",
+
+        duck: "https://duckduckgo.com/?q="
+
+    };
+
+    const url = searchURLs[engine] +
+        encodeURIComponent(query);
+
+    setTimeout(function() {
+
+        window.location.href = url;
+
+    }, 500);
+
+}
+
+
+// Quick Search
+function quickSearch(query) {
+
+    document.getElementById("searchInput").value = query;
+
+    executeSearch(
+        query,
+        document.getElementById("engineSelect").value
+    );
+
+}
+
+</script>
+
+</body>
+</html>
